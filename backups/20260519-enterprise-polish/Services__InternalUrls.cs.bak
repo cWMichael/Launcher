@@ -1,0 +1,25 @@
+namespace CyberWearLauncher.Services;
+
+/// <summary>
+/// Interne Hostnamen (hosts-Datei / DNS). Browser und UI nutzen diese Namen;
+/// Health-Probes laufen lokal über 127.0.0.1, damit der Launcher auch ohne hosts-Eintrag startet.
+/// </summary>
+public static class InternalUrls
+{
+    public const string FlowHost = "flow.cyber-wear.local";
+    public const string CyberKiHost = "cyberki.cyber-wear.local";
+
+    public const int FlowPort = 8081;
+    public const int CyberKiPort = 3000;
+
+    /// <summary>Server-IP für hosts-Snippet (Pilot).</summary>
+    public const string PilotServerIp = "192.168.20.106";
+
+    public static string FlowLogin => $"http://{FlowHost}:{FlowPort}/login";
+
+    public static string FlowHealthLocal => $"http://127.0.0.1:{FlowPort}/api/v1/health";
+
+    public static string CyberKiWeb => $"http://{CyberKiHost}:{CyberKiPort}";
+
+    public static string CyberKiHealthLocal => $"http://127.0.0.1:{CyberKiPort}";
+}

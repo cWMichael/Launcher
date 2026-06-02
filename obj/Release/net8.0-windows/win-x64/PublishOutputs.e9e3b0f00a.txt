@@ -1,0 +1,4 @@
+E:\Projects\cyber-Wear-Launcher\publish\win-x64\CyberWearLauncher.pdb
+E:\Projects\cyber-Wear-Launcher\publish\win-x64\Assets\icon.ico
+E:\Projects\cyber-Wear-Launcher\publish\win-x64\Assets\marketing-notizen.html
+E:\Projects\cyber-Wear-Launcher\publish\win-x64\CyberWearLauncher.exe

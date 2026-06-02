@@ -1,0 +1,37 @@
+# cy-Lokale-KI – Open WebUI only
+# Ollama läuft nativ unter Windows (cyberFlow nutzt denselben Server).
+# Keine Cloud-APIs, keine Zusatz-Container, keine Auto-Updates (gepinnte Images).
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.6.15
+    container_name: cy-open-webui
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS}:3000:8080"
+    volumes:
+      - ./data/open-webui:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - WEBUI_AUTH=true
+      - ENABLE_SIGNUP=true
+      - ANONYMIZED_TELEMETRY=false
+      - SCARF_NO_ANALYTICS=true
+      - DO_NOT_TRACK=true
+      - OFFLINE_MODE=true
+      - HF_HUB_OFFLINE=1
+      - RAG_EMBEDDING_MODEL_AUTO_UPDATE=false
+      - RAG_RERANKING_MODEL_AUTO_UPDATE=false
+      - WHISPER_MODEL_AUTO_UPDATE=false
+      - ENABLE_IMAGE_GENERATION=false
+      - ENABLE_COMMUNITY_SHARING=false
+      - ENABLE_VERSION_UPDATE_CHECK=false
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/health || curl -sf http://localhost:8080/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

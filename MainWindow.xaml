@@ -1,0 +1,410 @@
+<Window x:Class="CyberWearLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="cyber-Wear Tools Launcher 2.0"
+        Width="1100"
+        Height="920"
+        MinWidth="900"
+        MinHeight="820"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        SizeToContent="Manual"
+        Background="#1a1a1a"
+        TextElement.FontFamily="Segoe UI"
+        TextElement.Foreground="White"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="CyberLime" Color="#C2D500" />
+        <SolidColorBrush x:Key="CardBg" Color="#2a2a2a" />
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <Grid Margin="20,20,20,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="cyber-Wear Tools Launcher 2.0"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource CyberLime}" />
+                <TextBlock Text="MAKE IT HAPPEN · cyberFlow · cyberKI · cyberCut-Pro"
+                           FontSize="14"
+                           Margin="0,4,0,0"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding ApplicationVersionLabel}"
+                           FontSize="11"
+                           Opacity="0.7"
+                           Margin="0,4,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="240" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="72" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Margin="0,0,0,8">
+        <StackPanel>
+        <!-- SYSTEM STATUS -->
+        <materialDesign:Card
+                             Background="{StaticResource CardBg}"
+                             Margin="0,0,0,12"
+                             Padding="15">
+            <StackPanel>
+                <TextBlock Text="SYSTEM STATUS"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="0,0,0,10" />
+
+                <!-- Infrastruktur -->
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Ellipse Width="12" Height="12" Fill="{Binding GpuIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding GpuStatusText}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Ellipse Width="12" Height="12" Fill="{Binding OllamaIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding OllamaStatusText}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Ellipse Width="12" Height="12" Fill="{Binding DockerIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding DockerStatusText}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Trennlinie -->
+                <Separator Margin="0,8,0,4" Opacity="0.2" />
+
+                <!-- Dienste -->
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Ellipse Width="12" Height="12" Fill="{Binding CyberFlowIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding CyberFlowStatusText}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Ellipse Width="12" Height="12" Fill="{Binding OpenWebUiIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding OpenWebUiStatusText}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Ellipse Width="12" Height="12" Fill="{Binding CyberCutProIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding CyberCutProStatusText}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Ellipse Width="12" Height="12" Fill="{Binding EchoIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding EchoStatusText}" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- CYBERFLOW -->
+        <materialDesign:Card
+                             Background="{StaticResource CardBg}"
+                             Margin="0,0,0,12"
+                             Padding="15">
+            <StackPanel>
+                <TextBlock Text="CYBERFLOW ENGINE"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="0,0,0,8" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Ellipse Width="12" Height="12" Fill="{Binding CyberFlowIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding CyberFlowStatusText}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding CyberFlowPortLabel}"
+                               Margin="12,0,0,0"
+                               Opacity="0.7"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="STARTEN"
+                            Command="{Binding StartCyberFlowCommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Background="{StaticResource CyberLime}"
+                            Foreground="#1a1a1a" />
+                    <Button Content="STOPPEN"
+                            Command="{Binding StopCyberFlowCommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                    <Button Content="ÖFFNEN"
+                            Command="{Binding OpenCyberFlowBrowserCommand}"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- CYBERCUT-PRO -->
+        <materialDesign:Card
+                             Background="{StaticResource CardBg}"
+                             Margin="0,0,0,12"
+                             Padding="15">
+            <StackPanel>
+                <TextBlock Text="CYBERCUT-PRO"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="0,0,0,8" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Ellipse Width="12" Height="12" Fill="{Binding CyberCutProIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding CyberCutProStatusText}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock Text="{Binding CyberCutProDetailLabel}"
+                           FontSize="11"
+                           Opacity="0.65"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,8" />
+                <CheckBox Content="Bei „ALLES STARTEN“ Control Center mitstarten"
+                          IsChecked="{Binding IncludeCyberCutProInStartAll, Mode=TwoWay}"
+                          Foreground="White"
+                          Margin="0,0,0,10" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="STARTEN"
+                            Command="{Binding StartCyberCutProCommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Background="{StaticResource CyberLime}"
+                            Foreground="#1a1a1a" />
+                    <Button Content="STOPPEN"
+                            Command="{Binding StopCyberCutProCommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                    <Button Content="ÖFFNEN"
+                            Command="{Binding OpenCyberCutProCommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                    <Button Content="EINGANG"
+                            Command="{Binding OpenCyberCutProInputFolderCommand}"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- OPEN WEBUI -->
+        <materialDesign:Card
+                             Background="{StaticResource CardBg}"
+                             Margin="0,0,0,12"
+                             Padding="15">
+            <StackPanel>
+                <TextBlock Text="OPEN WEBUI"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="0,0,0,8" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Ellipse Width="12" Height="12" Fill="{Binding OpenWebUiIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding OpenWebUiStatusText}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding OpenWebUiPortLabel}"
+                               Margin="12,0,0,0"
+                               Opacity="0.7"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="STARTEN"
+                            Command="{Binding StartOpenWebUICommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Background="{StaticResource CyberLime}"
+                            Foreground="#1a1a1a" />
+                    <Button Content="STOPPEN"
+                            Command="{Binding StopOpenWebUICommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                    <Button Content="ÖFFNEN"
+                            Command="{Binding OpenOpenWebUIBrowserCommand}"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- ECHO -->
+        <materialDesign:Card
+                             Background="{StaticResource CardBg}"
+                             Margin="0,0,0,12"
+                             Padding="15">
+            <StackPanel>
+                <TextBlock Text="ECHO — WISSENSSYSTEM"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="0,0,0,8" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Ellipse Width="12" Height="12" Fill="{Binding EchoIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding EchoStatusText}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding EchoPortLabel}"
+                               Margin="12,0,0,0"
+                               Opacity="0.7"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="STARTEN"
+                            Command="{Binding StartEchoCommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Background="{StaticResource CyberLime}"
+                            Foreground="#1a1a1a" />
+                    <Button Content="STOPPEN"
+                            Command="{Binding StopEchoCommand}"
+                            Margin="0,0,8,0"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                    <Button Content="ÖFFNEN"
+                            Command="{Binding OpenEchoBrowserCommand}"
+                            Padding="16,8"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- MARKETING NOTIZEN -->
+        <materialDesign:Card
+                             Background="{StaticResource CardBg}"
+                             Margin="0,0,0,12"
+                             Padding="15">
+            <StackPanel>
+                <TextBlock Text="MARKETING NOTIZEN"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="0,0,0,8" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Ellipse Width="12" Height="12" Fill="{Binding MarketingNotesIndicatorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding MarketingNotesStatusText}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock Text="{Binding MarketingNotesPathLabel}"
+                           FontSize="11"
+                           Opacity="0.65"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,10" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="ÖFFNEN"
+                            Command="{Binding OpenMarketingNotesCommand}"
+                            Padding="16,8"
+                            Background="{StaticResource CyberLime}"
+                            Foreground="#1a1a1a" />
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+        </StackPanel>
+        </ScrollViewer>
+
+            <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="0,4,0,8"
+                        ClipToBounds="False">
+                <Button Content="ALLES STARTEN"
+                        Command="{Binding StartAllCommand}"
+                        Height="48"
+                        FontSize="16"
+                        Padding="28,0"
+                        VerticalContentAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        ClipToBounds="False"
+                        Background="{StaticResource CyberLime}"
+                        Foreground="#1a1a1a"
+                        BorderThickness="0"
+                        Margin="0,0,16,0" />
+                <Button Content="ALLES STOPPEN"
+                        Command="{Binding StopAllCommand}"
+                        Height="48"
+                        FontSize="16"
+                        Padding="28,0"
+                        VerticalContentAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        ClipToBounds="False"
+                        Background="Transparent"
+                        Foreground="{StaticResource CyberLime}"
+                        BorderBrush="{StaticResource CyberLime}"
+                        BorderThickness="1" />
+            </StackPanel>
+
+            <materialDesign:Card Grid.Row="2"
+                                 Background="{StaticResource CardBg}"
+                                 Padding="0"
+                                 MaxHeight="72"
+                                 VerticalAlignment="Top">
+                <Grid Height="72">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               Text="LOG"
+                               FontWeight="Bold"
+                               FontSize="12"
+                               Margin="10,6,10,2" />
+                    <ScrollViewer x:Name="LogScrollViewer"
+                                  Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Margin="6,0,6,4"
+                                  ScrollChanged="OnLogScrollChanged">
+                        <ScrollViewer.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Gesamten Log kopieren" Click="OnCopyAllLogClick" />
+                                <MenuItem Header="Nur Fehler &amp; Warnungen kopieren" Click="OnCopyErrorsLogClick" />
+                            </ContextMenu>
+                        </ScrollViewer.ContextMenu>
+                        <ItemsControl ItemsSource="{Binding LogEntries}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding BackgroundBrush}"
+                                            Padding="4,1"
+                                            CornerRadius="2"
+                                            Margin="0,1">
+                                        <TextBlock Text="{Binding DisplayText}"
+                                                   Foreground="{Binding ForegroundBrush}"
+                                                   FontWeight="{Binding FontWeight}"
+                                                   FontFamily="Consolas"
+                                                   FontSize="11"
+                                                   TextWrapping="Wrap" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </materialDesign:Card>
+
+            <Grid Grid.Row="3" Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0"
+                           Text="{Binding LastUpdatedText}"
+                           FontSize="11"
+                           Opacity="0.8"
+                           VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Visibility="{Binding ShowBusyIndicator, Converter={StaticResource BoolToVis}}">
+                    <ProgressBar Width="80"
+                                 Height="8"
+                                 IsIndeterminate="True"
+                                 Margin="0,0,10,0"
+                                 Style="{StaticResource MaterialDesignLinearProgressBar}" />
+                    <TextBlock Text="{Binding BusyStatusText}"
+                               FontSize="11"
+                               VerticalAlignment="Center"
+                               Foreground="{StaticResource CyberLime}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

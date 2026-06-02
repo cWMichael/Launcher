@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Notizen - cyber-Wear</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 28px 32px 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #1a1a1a;
+            color: white;
+            padding: 24px 28px;
+            margin: -28px -32px 28px -32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { font-size: 24px; }
+        .header .accent { color: #C2D500; }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+        .btn {
+            background: #C2D500;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .btn:hover { background: #a8b300; }
+        .filter-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .filter-toggle input { width: 18px; height: 18px; cursor: pointer; }
+        .filter-toggle.vip-filter { font-weight: bold; color: #8B6914; }
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 28px;
+            align-items: stretch;
+        }
+        .note-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 26px 28px;
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .note-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .note-card.done { opacity: 0.6; border-color: #4CAF50; }
+        .note-card.vip {
+            border: 3px solid #D4A017;
+            background: linear-gradient(180deg, #FFF9E8 0%, #ffffff 72px);
+            box-shadow: 0 4px 14px rgba(212, 160, 23, 0.22);
+        }
+        .note-card.vip:hover {
+            box-shadow: 0 6px 18px rgba(212, 160, 23, 0.32);
+        }
+        .note-card.vip.done { border-color: #4CAF50; opacity: 0.75; }
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .note-card.vip .note-header { border-bottom-color: #E8D5A8; }
+        .note-date {
+            color: #666;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .vip-badge {
+            flex-shrink: 0;
+            background: #1a1a1a;
+            color: #FFD700;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 7px 12px;
+            border-radius: 4px;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+            border: 1px solid #D4A017;
+        }
+        .note-card.vip .note-date { color: #5C4A12; }
+        .note-text {
+            flex: 1;
+            min-height: 200px;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.65;
+            overflow: visible;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-bottom: 20px;
+            padding: 16px 18px;
+            background: #fafafa;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .note-text.long {
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .note-text:hover { color: #1a1a1a; background: #f3f3f3; border-color: #ddd; }
+        .note-card.vip .note-text {
+            background: #FFFBF0;
+            border-color: #E8D5A8;
+        }
+        .note-card.vip .note-text:hover {
+            background: #FFF6E0;
+            border-color: #D4A017;
+        }
+        .vip-mention {
+            background: #1a1a1a;
+            color: #FFD700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .note-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 18px;
+            border-top: 1px solid #eee;
+        }
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #4CAF50;
+        }
+        .delete-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-left: auto;
+        }
+        .delete-btn:hover { background: #cc0000; }
+        .edit-btn {
+            background: #496D83;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .edit-btn:hover { background: #3a5768; }
+        .empty-state { text-align: center; padding: 60px 20px; color: #999; }
+        .empty-state h2 { font-size: 24px; margin-bottom: 10px; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 36px 40px;
+            border-radius: 10px;
+            width: 92%;
+            max-width: 680px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .modal-content h2 { margin-bottom: 20px; color: #1a1a1a; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+        .form-group textarea { resize: vertical; min-height: 240px; font-size: 16px; line-height: 1.65; }
+        .form-hint {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #8B6914;
+            line-height: 1.45;
+        }
+        .form-hint strong { color: #5C4A12; }
+        .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+        .btn-secondary { background: #666; color: white; }
+        .btn-secondary:hover { background: #555; }
+        .btn-export { background: #496D83; color: white; }
+        .btn-export:hover { background: #3a5768; }
+        .export-status {
+            font-size: 14px;
+            color: #8B6914;
+            font-weight: bold;
+            min-height: 20px;
+        }
+        .export-status.error { color: #c62828; }
+        .export-status.ok { color: #2e7d32; }
+        @media (max-width: 768px) {
+            .notes-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Marketing Notizen <span class="accent">cyber-Wear</span></h1>
+    </div>
+
+    <div class="controls">
+        <button type="button" class="btn" onclick="openModal()">+ Neue Notiz</button>
+        <label class="filter-toggle">
+            <input type="checkbox" id="filterDone" onchange="renderNotes()">
+            Nur Offene
+        </label>
+        <label class="filter-toggle vip-filter">
+            <input type="checkbox" id="filterVip" onchange="renderNotes()">
+            Nur VIP
+        </label>
+        <button type="button" class="btn btn-export" onclick="exportForCyberFlow()">Export für cyberFlow</button>
+        <span id="exportStatus" class="export-status" aria-live="polite"></span>
+    </div>
+
+    <div id="notesGrid" class="notes-grid"></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Neue Notiz</h2>
+            <form id="noteForm" onsubmit="saveNote(event)">
+                <div class="form-group">
+                    <label>Datum:</label>
+                    <input type="date" id="noteDate" required style="cursor: pointer;">
+                </div>
+                <div class="form-group">
+                    <label>Notiz:</label>
+                    <textarea id="noteText" required placeholder="z.B. @Steven OMR Follow-Up&#10;Klaus anrufen wegen Stand"></textarea>
+                    <p class="form-hint"><strong>@Steven</strong> im Text = VIP-Notiz vom Chef (goldene Kennung, Sortierung oben).</p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+                    <button type="submit" class="btn">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let notes = [];
+        let editingId = null;
+
+        const LEGACY_STORAGE_KEY = 'marketing-notes';
+        const EXPORT_FILENAME = 'marketing-notes-export.json';
+
+        function loadNotes() {
+            const stored = localStorage.getItem(LEGACY_STORAGE_KEY);
+            notes = stored ? JSON.parse(stored) : [];
+            renderNotes();
+        }
+
+        function showExportStatus(message, isError) {
+            const el = document.getElementById('exportStatus');
+            if (!el) return;
+            el.textContent = message;
+            el.className = 'export-status' + (isError ? ' error' : message ? ' ok' : '');
+        }
+
+        function exportForCyberFlow() {
+            showExportStatus('', false);
+            const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (!raw || !raw.trim()) {
+                showExportStatus('Keine Legacy-Notizen gefunden', true);
+                return;
+            }
+
+            let parsed;
+            try {
+                parsed = JSON.parse(raw);
+            } catch (e) {
+                showExportStatus('Ungültiges JSON in localStorage', true);
+                return;
+            }
+
+            if (!Array.isArray(parsed)) {
+                showExportStatus('Ungültiges Format (kein Array)', true);
+                return;
+            }
+
+            const exportData = parsed
+                .filter(function (n) {
+                    return n && typeof n === 'object' && String(n.text || '').trim();
+                })
+                .map(function (n) {
+                    const item = {
+                        id: n.id != null ? String(n.id) : String(Date.now()),
+                        date: n.date || '',
+                        text: String(n.text).trim(),
+                        done: !!n.done
+                    };
+                    if (n.created) item.created = n.created;
+                    if (n.updated) item.updated = n.updated;
+                    return item;
+                });
+
+            if (exportData.length === 0) {
+                showExportStatus('Keine Legacy-Notizen gefunden', true);
+                return;
+            }
+
+            try {
+                const json = JSON.stringify(exportData, null, 2);
+                JSON.parse(json);
+                const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = EXPORT_FILENAME;
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showExportStatus(exportData.length + ' Notizen exportiert → ' + EXPORT_FILENAME, false);
+            } catch (e) {
+                showExportStatus('Export fehlgeschlagen: ' + e.message, true);
+            }
+        }
+
+        function saveNotes() {
+            localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify(notes));
+        }
+
+        function isVipNote(text) {
+            return /@steven\b/i.test(text || '');
+        }
+
+        function renderNotes() {
+            const grid = document.getElementById('notesGrid');
+            const filterDone = document.getElementById('filterDone').checked;
+            const filterVip = document.getElementById('filterVip').checked;
+
+            let filtered = notes.filter(n => {
+                if (filterDone && n.done) return false;
+                if (filterVip && !isVipNote(n.text)) return false;
+                return true;
+            });
+            filtered.sort((a, b) => {
+                if (a.done !== b.done) return a.done ? 1 : -1;
+                const aVip = isVipNote(a.text);
+                const bVip = isVipNote(b.text);
+                if (aVip !== bVip) return aVip ? -1 : 1;
+                return new Date(a.date) - new Date(b.date);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><h2>Keine Notizen</h2><p>Noch keine Notizen vorhanden</p></div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(note => {
+                const vip = isVipNote(note.text);
+                const longClass = note.text.length > 280 || (note.text.match(/\n/g) || []).length > 5 ? ' long' : '';
+                return `
+                <div class="note-card ${note.done ? 'done' : ''}${vip ? ' vip' : ''}">
+                    <div class="note-header">
+                        <div class="note-date">${formatDate(note.date)}</div>
+                        ${vip ? '<span class="vip-badge">VIP · @Steven</span>' : ''}
+                    </div>
+                    <div class="note-text${longClass}" onclick="openEditModal('${note.id}')" title="Klicken zum Bearbeiten">${formatNoteText(note.text)}</div>
+                    <div class="note-actions">
+                        <input type="checkbox" class="checkbox" ${note.done ? 'checked' : ''}
+                               onchange="toggleDone('${note.id}')" title="Erledigt">
+                        <button type="button" class="edit-btn" onclick="openEditModal('${note.id}')">Bearbeiten</button>
+                        <button type="button" class="delete-btn" onclick="deleteNote('${note.id}')">Löschen</button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatNoteText(text) {
+            const escaped = escapeHtml(text);
+            return escaped.replace(/@steven\b/gi, match =>
+                `<span class="vip-mention">${match}</span>`
+            );
+        }
+
+        function openModal() {
+            editingId = null;
+            document.getElementById('modalTitle').textContent = 'Neue Notiz';
+            document.getElementById('modal').classList.add('active');
+            document.getElementById('noteDate').valueAsDate = new Date();
+            document.getElementById('noteText').value = '';
+            document.getElementById('noteText').focus();
+        }
+
+        function openEditModal(id) {
+            const note = notes.find(n => n.id === id);
+            if (!note) return;
+            editingId = id;
+            document.getElementById('modalTitle').textContent = 'Notiz bearbeiten';
+            document.getElementById('modal').classList.add('active');
+            document.getElementById('noteDate').value = note.date;
+            document.getElementById('noteText').value = note.text;
+            document.getElementById('noteText').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.getElementById('noteForm').reset();
+            editingId = null;
+        }
+
+        function saveNote(event) {
+            event.preventDefault();
+            const date = document.getElementById('noteDate').value;
+            const text = document.getElementById('noteText').value.trim();
+            if (!text) return;
+
+            if (editingId) {
+                const note = notes.find(n => n.id === editingId);
+                if (note) {
+                    note.date = date;
+                    note.text = text;
+                    note.updated = new Date().toISOString();
+                }
+            } else {
+                notes.push({
+                    id: Date.now().toString(),
+                    date: date,
+                    text: text,
+                    done: false,
+                    created: new Date().toISOString()
+                });
+            }
+            saveNotes();
+            renderNotes();
+            closeModal();
+        }
+
+        function toggleDone(id) {
+            const note = notes.find(n => n.id === id);
+            if (note) {
+                note.done = !note.done;
+                saveNotes();
+                renderNotes();
+            }
+        }
+
+        function deleteNote(id) {
+            if (confirm('Notiz wirklich löschen?')) {
+                notes = notes.filter(n => n.id !== id);
+                saveNotes();
+                renderNotes();
+            }
+        }
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        loadNotes();
+    </script>
+</body>
+</html>
